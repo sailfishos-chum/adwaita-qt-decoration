@@ -20,6 +20,7 @@ BuildRequires:  pkgconfig
 BuildRequires:  cmake
 BuildRequires:  opt-qt5-qtbase-devel >= %{qt_version}
 BuildRequires:  opt-qt5-qtbase-private-devel >= %{qt_version}
+BuildRequires:  opt-qt5-qtbase-static >= %{qt_version}
 BuildRequires:  opt-qt5-qtwayland-devel >= %{qt_version}
 # Core Gui Widgets WaylandClient
 # BuildRequires:  pkgconfig(Qt5Gui)
