@@ -20,9 +20,15 @@ BuildRequires:  pkgconfig
 BuildRequires:  cmake
 BuildRequires:  opt-qt5-qtbase-devel >= %{qt_version}
 BuildRequires:  opt-qt5-qtbase-private-devel >= %{qt_version}
-# Core Gui Widgets WaylandClient
 BuildRequires:  opt-qt5-qtwayland-devel >= %{qt_version}
+# Core Gui Widgets WaylandClient
+# BuildRequires:  pkgconfig(Qt5Gui)
+# BuildRequires:  pkgconfig(Qt5Widgets)
+# BuildRequires:  pkgconfig(Qt5WaylandClient)
+
+# needed by WaylandClient
 BuildRequires:  pkgconfig(wayland-client)
+# BuildRequires:  cmake(Qt5XkbCommonSupport)
 
 %description
 %{summary}.
@@ -45,6 +51,8 @@ Categories:
 %build
 export QTDIR=%{_opt_qt5_prefix}
 touch .git
+
+sed -i 's/Gui /Gui XkbCommonSupport /' CMakeLists.txt
 
 mkdir -p build
 cd build
