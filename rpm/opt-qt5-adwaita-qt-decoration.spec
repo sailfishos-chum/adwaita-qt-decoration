@@ -34,7 +34,7 @@ BuildRequires:  pkgconfig(wayland-client)
 %description
 %{summary}.
 
-%if "%{?vendor}" == "chum"
+%if 0%{?_chum}
 Title: opt-qt5-adwaita-qt-decoration
 PackagedBy: nephros
 PackageIcon: https://avatars.githubusercontent.com/u/1909550?s=256&v=4
@@ -62,7 +62,7 @@ export CMAKE_PREFIX_PATH=%{_opt_qt5_prefix}
 cmake ..  \
     -DCMAKE_INSTALL_PREFIX=%{_opt_qt5_prefix}
 
-make %{?_smp_mflags}
+%make_build
 
 
 %install
