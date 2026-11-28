@@ -22,7 +22,7 @@ BuildRequires:  opt-qt5-qtbase-devel >= %{qt_version}
 BuildRequires:  opt-qt5-qtbase-private-devel >= %{qt_version}
 # Core Gui Widgets WaylandClient
 BuildRequires:  opt-qt5-qtwayland-devel >= %{qt_version}
-
+BuildRequires:  pkgconfig(wayland-client)
 
 %description
 %{summary}.
