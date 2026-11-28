@@ -51,8 +51,7 @@ cd build
 
 export CMAKE_PREFIX_PATH=%{_opt_qt5_prefix}
 cmake ..  \
-    -DCMAKE_INSTALL_PREFIX=%{_opt_qt5_prefix} \
-    -DPRIVATE_QT_HEADER_DIR=%{_opt_qt5_headerdir}/QtWayland
+    -DCMAKE_INSTALL_PREFIX=%{_opt_qt5_prefix}
 
 make %{?_smp_mflags}
 
