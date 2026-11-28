@@ -30,6 +30,7 @@ BuildRequires:  pkgconfig(wayland-client)
 %if "%{?vendor}" == "chum"
 Title: opt-qt5-adwaita-qt-decoration
 PackagedBy: nephros
+PackageIcon: https://avatars.githubusercontent.com/u/1909550?s=256&v=4
 Custom:
   Repo: https://github.com/leidav/adwaita-qt-decoration
   PackagingRepo: https://github.com/sailfishos-chum/adwaita-qt-decoration
