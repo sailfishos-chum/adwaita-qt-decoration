@@ -1,0 +1,13 @@
+diff --git a/src/wayland/CMakeLists.txt b/src/wayland/CMakeLists.txt
+index f707281..f2be5e0 100644
+--- a/src/wayland/CMakeLists.txt
++++ b/src/wayland/CMakeLists.txt
+@@ -9,5 +9,7 @@ target_include_directories(adwaita PRIVATE ${Qt5Gui_PRIVATE_INCLUDE_DIRS}
+ ${Qt5WaylandClient_PRIVATE_INCLUDE_DIRS})
+ target_include_directories(adwaita PRIVATE ${PRIVATE_QT_HEADER_DIR})
+ 
++include(GNUInstallDirs)
++
+ install(TARGETS adwaita
+-	    DESTINATION lib/qt/plugins/wayland-decoration-client)
++	    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}/qt5/plugins/wayland-decoration-client)

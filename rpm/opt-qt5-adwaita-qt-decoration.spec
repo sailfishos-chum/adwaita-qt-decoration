@@ -11,6 +11,7 @@ Source0:    %{name}-%{version}.tar.gz
 
 Patch1:     qt515-xkbcommonprivate.patch
 Patch2:     qt515-wayland-edges.patch
+Patch3:     qt515-plugin-install.patch
 
 # filter qml provides
 %global __provides_exclude_from ^%{_opt_qt5_archdatadir}/qml/.*\\.so$
@@ -73,6 +74,7 @@ cd build
 export CMAKE_PREFIX_PATH=%{_opt_qt5_prefix}
 cmake .. \
     -DCMAKE_INSTALL_PREFIX=%{_opt_qt5_prefix} \
+    -DCMAKE_INSTALL_LIBDIR=%{_lib} \
     -DBUILD_TEST=ON
 
 %make_build
@@ -91,7 +93,7 @@ install -Dpm755 bin/testapp %{buildroot}%{_opt_qt5_bindir}/adwaita-qt-decoration
 
 %files
 %license LICENSE
-%{_opt_qt5_libdir}/*.so.*
+%{_opt_qt5_plugindir}/wayland-decoration-client/libadwaita.so
 
 %files test
 %{_opt_qt5_bindir}/*
