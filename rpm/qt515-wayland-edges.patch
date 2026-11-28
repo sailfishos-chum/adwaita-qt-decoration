@@ -1,0 +1,49 @@
+diff --git a/src/wayland/adwaita_decoration.cpp b/src/wayland/adwaita_decoration.cpp
+index e6788c2..9a53f8f 100644
+--- a/src/wayland/adwaita_decoration.cpp
++++ b/src/wayland/adwaita_decoration.cpp
+@@ -266,36 +266,36 @@ bool AdwaitaDecoration::moveAndResizeWindow(QWaylandInputDevice *inputDevice,
+ 		handled = true;
+ 	} else if (topLeftCornerRect().contains(local)) {
+ 		waylandWindow()->setMouseCursor(inputDevice, Qt::SizeFDiagCursor);
+-		startResize(inputDevice, WL_SHELL_SURFACE_RESIZE_TOP_LEFT, b);
++		startResize(inputDevice, Qt::TopEdge | Qt::LeftEdge, b);
+ 		handled = true;
+ 	} else if (topRightCornerRect().contains(local)) {
+ 		waylandWindow()->setMouseCursor(inputDevice, Qt::SizeBDiagCursor);
+-		startResize(inputDevice, WL_SHELL_SURFACE_RESIZE_TOP_RIGHT, b);
++		startResize(inputDevice, Qt::TopEdge | Qt::RightEdge, b);
+ 		handled = true;
+ 	} else if (bottomLeftCornerRect().contains(local)) {
+ 		waylandWindow()->setMouseCursor(inputDevice, Qt::SizeBDiagCursor);
+-		startResize(inputDevice, WL_SHELL_SURFACE_RESIZE_BOTTOM_LEFT, b);
++		startResize(inputDevice, Qt::BottomEdge | Qt::LeftEdge, b);
+ 		handled = true;
+ 	} else if (bottomRightCornerRect().contains(local)) {
+ 		waylandWindow()->setMouseCursor(inputDevice, Qt::SizeFDiagCursor);
+-		startResize(inputDevice, WL_SHELL_SURFACE_RESIZE_BOTTOM_RIGHT, b);
++		startResize(inputDevice, Qt::BottomEdge | Qt::RightEdge, b);
+ 		handled = true;
+ 	} else if (local.x() <= margins().left()) {
+ 		waylandWindow()->setMouseCursor(inputDevice, Qt::SplitHCursor);
+-		startResize(inputDevice, WL_SHELL_SURFACE_RESIZE_LEFT, b);
++		startResize(inputDevice, Qt::LeftEdge, b);
+ 		handled = true;
+ 	} else if (local.x() >= window()->width() + margins().left()) {
+ 		waylandWindow()->setMouseCursor(inputDevice, Qt::SplitHCursor);
+-		startResize(inputDevice, WL_SHELL_SURFACE_RESIZE_RIGHT, b);
++		startResize(inputDevice, Qt::RightEdge, b);
+ 		handled = true;
+ 	} else {
+ 		if (local.y() <= (margins().top() - titlebarRect().height())) {
+ 			waylandWindow()->setMouseCursor(inputDevice, Qt::SplitVCursor);
+-			startResize(inputDevice, WL_SHELL_SURFACE_RESIZE_TOP, b);
++			startResize(inputDevice, Qt::TopEdge, b);
+ 			handled = true;
+ 		} else if (local.y() >= window()->height() + margins().top()) {
+ 			waylandWindow()->setMouseCursor(inputDevice, Qt::SplitVCursor);
+-			startResize(inputDevice, WL_SHELL_SURFACE_RESIZE_BOTTOM, b);
++			startResize(inputDevice, Qt::BottomEdge, b);
+ 			handled = true;
+ 		} else {
+ 			waylandWindow()->restoreMouseCursor(inputDevice);

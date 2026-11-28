@@ -1,0 +1,29 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index e56be23..5368db8 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -22,7 +22,7 @@ set(CMAKE_AUTOUIC ON)
+ set(CMAKE_AUTOMOC ON)
+ set(CMAKE_INCLUDE_CURRENT_DIR ON)
+ 
+-find_package(Qt5 COMPONENTS Core Gui Widgets WaylandClient REQUIRED)
++find_package(Qt5 COMPONENTS Core Gui XkbCommonSupport Widgets WaylandClient REQUIRED)
+ 
+ add_subdirectory(src/style)
+ add_subdirectory(src/wayland)
+diff --git a/src/wayland/CMakeLists.txt b/src/wayland/CMakeLists.txt
+index f707281..59f497b 100644
+--- a/src/wayland/CMakeLists.txt
++++ b/src/wayland/CMakeLists.txt
+@@ -4,9 +4,10 @@ target_sources(adwaita PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/adwaita_decoration.h
+ 
+ target_compile_features(adwaita PRIVATE cxx_std_14)
+ 
+-target_link_libraries(adwaita PRIVATE adwaita_style Qt5::Core Qt5::Gui Qt5::WaylandClient)
++target_link_libraries(adwaita PRIVATE adwaita_style Qt5::Core Qt5::XkbCommonSupport Qt5::WaylandClient)
+ target_include_directories(adwaita PRIVATE ${Qt5Gui_PRIVATE_INCLUDE_DIRS}
+ ${Qt5WaylandClient_PRIVATE_INCLUDE_DIRS})
++target_include_directories(adwaita PRIVATE ${Qt5XkbCommonSupport_PRIVATE_INCLUDE_DIRS})
+ target_include_directories(adwaita PRIVATE ${PRIVATE_QT_HEADER_DIR})
+ 
+ install(TARGETS adwaita
